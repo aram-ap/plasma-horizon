@@ -8,6 +8,7 @@ ShaderEffect {
     id: sky
 
     property url configFile
+    property var values: null // settings to draw as a still picture, instead of following configFile
     property bool covered: false
     property Item inputItem: sky // where the mouse is watched
 
@@ -219,6 +220,7 @@ ShaderEffect {
     Image {
         id: boardImage
         visible: false
+        asynchronous: sky.values !== null
         source: sky.scene === 6 ? Qt.resolvedUrl("../images/board-" + sky.boardName + ".png") : ""
     }
 
@@ -226,6 +228,7 @@ ShaderEffect {
     Image {
         id: pathsImage
         visible: false
+        asynchronous: sky.values !== null
         smooth: false
         source: sky.scene === 6 ? Qt.resolvedUrl("../images/board-" + sky.boardName + "-paths.png") : ""
     }
@@ -272,18 +275,20 @@ ShaderEffect {
 
     // Unchanged files cost one stat() here.
     Timer {
-        running: true
+        running: sky.values === null
         interval: 200
         repeat: true
         onTriggered: sky.load()
     }
 
     Component.onCompleted: load()
+    onValuesChanged: load()
 
     function load() {
-        file.sync();
+        if (values === null)
+            file.sync();
         const text = (key, fallback) => {
-            const v = file.value(key, undefined);
+            const v = values !== null ? values[key] : file.value(key, undefined);
             return v === undefined || v === null ? fallback : Array.isArray(v) ? v.join(",") : String(v);
         };
         const num = (key, fallback, lo, hi) => {
@@ -394,5 +399,10 @@ ShaderEffect {
         speed = num("animation/speed", 1.5, 0, 20);
         fps = num("animation/fps", 30, 0, 500);
         pauseWhenCovered = flag("animation/pause_when_covered", true);
+
+        if (values !== null) {
+            speed = hueCycle = mouseGlow = 0;
+            clickStars = false;
+        }
     }
 }

@@ -40,6 +40,7 @@ mkdir -p "$dest"
 cp -r "$here/package/." "$dest/"
 build "$dest/${shader#package/}.qsb"
 ln -s "$here/horizon.conf" "$dest/contents/horizon.conf"
+ln -s "$here/configure.py" "$dest/contents/configure.py" # the settings page runs it
 echo "Installed to $dest"
 echo "Settings: $here/horizon.conf"
 if [[ ! -e $command || $(readlink "$command") == "$here/configure.py" ]]; then

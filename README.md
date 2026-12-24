@@ -41,6 +41,10 @@ The wallpaper reads its settings from this folder, so keep it somewhere permanen
 ./install.sh --remove   # uninstall; pick another wallpaper first
 ```
 
+## Pick a style
+
+Right click the desktop, open **Desktop and Wallpaper** and choose **Horizon**. The page shows every style and colour theme with a preview, including the ones you save. Click one to use it right away, or give your current setup a name to save it. **Put back what I had** undoes everything since you opened the page.
+
 ## Adjust it live
 
 ```sh
@@ -90,6 +94,7 @@ horizon-config --reset
 | `package/contents/shaders/horizon.frag` | The picture. The compiled copy next to it is updated by `./install.sh --preview`, which needs `qsb` (Arch: `qt6-shadertools`). |
 | `package/contents/ui/Horizon.qml` | Clock, mouse and settings. |
 | `tools/make-boards.py` | Rebuilds the circuit textures from the website's boards. Only needed when a board changes. |
+| `package/contents/ui/config.qml` | The page in Plasma's wallpaper settings. |
 | `package/contents/ui/Coverage.qml` | Detects windows that hide the desktop. |
 
 The installed wallpaper links to `horizon.conf` here, so run `./install.sh` again if you move this folder.

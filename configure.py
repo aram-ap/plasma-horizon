@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Live editor for the Horizon wallpaper. Every change is written to horizon.conf at once,
 and the desktop follows. Run it with no arguments for the editor, or see --help."""
-import argparse, colorsys, os, random, re, select, signal, sys, tempfile, termios, time, tty, unicodedata
+import argparse, colorsys, json, os, random, re, select, signal, sys, tempfile, termios, time, tty, unicodedata
 from collections import namedtuple
 from pathlib import Path
 
@@ -309,6 +309,15 @@ def save_mine(path, name, kv):
     if old is None: saved[name] = kv
     else: saved = {name if n == old else n: kv if n == old else v for n, v in saved.items()}
     write_mine(path, saved)
+
+
+def catalogue():
+    """Everything the wallpaper settings page shows, as JSON. Every tile holds all its settings, as text."""
+    now = Conf().values
+    text = lambda v: {k: show(x) for k, x in v.items()}
+    tiles = lambda items, path: [{"name": n, "own": n in mine(path), "current": all(now[k] == x for k, x in v.items()), "values": text(now | v)}
+                                 for n, v in items.items()]
+    return json.dumps({"now": text(now), "styles": tiles(styles(), MY_STYLES), "themes": tiles(themes(), MY_THEMES)})
 
 
 # ---------------------------------------------------------------- colour and chance
@@ -991,6 +1000,7 @@ class App:
 def main():
     ap = argparse.ArgumentParser(description="Live editor for the Horizon wallpaper. Run it without options to open the editor.")
     ap.add_argument("--list", action="store_true", help="list the styles and themes")
+    ap.add_argument("--json", action="store_true", help="print the styles, themes and current settings, for the wallpaper settings page")
     ap.add_argument("--style", "--look", metavar="NAME", help="switch to a style")
     ap.add_argument("--theme", metavar="NAME", help="switch to a colour theme")
     ap.add_argument("--set", metavar="KEY=VALUE", action="append", default=[], help="change one setting, such as dither/style=ascii")
@@ -1000,6 +1010,9 @@ def main():
     ap.add_argument("--save-theme", metavar="NAME", help="save the current colours as your own theme")
     a = ap.parse_args()
 
+    if a.json:
+        print(catalogue())
+        return
     if a.list:
         for title, names, path in (("Styles:", styles(), MY_STYLES), ("\nThemes:", themes(), MY_THEMES)):
             own = mine(path)
