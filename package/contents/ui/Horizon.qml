@@ -8,7 +8,8 @@ ShaderEffect {
     id: sky
 
     property url configFile
-    property var values: null // settings to draw as a still picture, instead of following configFile
+    property var values: null // settings to use instead of the ones in configFile
+    property bool still: false // draw one picture that ignores the mouse
     property bool covered: false
     property Item inputItem: sky // where the mouse is watched
 
@@ -220,7 +221,7 @@ ShaderEffect {
     Image {
         id: boardImage
         visible: false
-        asynchronous: sky.values !== null
+        asynchronous: sky.still
         source: sky.scene === 6 ? Qt.resolvedUrl("../images/board-" + sky.boardName + ".png") : ""
     }
 
@@ -228,7 +229,7 @@ ShaderEffect {
     Image {
         id: pathsImage
         visible: false
-        asynchronous: sky.values !== null
+        asynchronous: sky.still
         smooth: false
         source: sky.scene === 6 ? Qt.resolvedUrl("../images/board-" + sky.boardName + "-paths.png") : ""
     }
@@ -400,7 +401,7 @@ ShaderEffect {
         fps = num("animation/fps", 30, 0, 500);
         pauseWhenCovered = flag("animation/pause_when_covered", true);
 
-        if (values !== null) {
+        if (still) {
             speed = hueCycle = mouseGlow = 0;
             clickStars = false;
         }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- The real settings live in horizon.conf. These only carry choices from the settings page. -->
+    <entry name="Request" type="String">
+      <label>The last change applied from the settings page, as JSON</label>
+      <default></default>
+    </entry>
+    <entry name="Preview" type="String">
+      <label>What the settings page is previewing, as JSON. Empty when it is closed</label>
+      <default></default>
+    </entry>
+  </group>
+</kcfg>
