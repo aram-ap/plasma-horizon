@@ -1,0 +1,5 @@
+# your own settings and saved styles
+horizon.conf
+themes/my-*.conf
+
+__pycache__/

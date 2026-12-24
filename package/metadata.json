@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [{ "Name": "Aram Aprahamian" }],
+        "Description": "The dithered, animated black hole and other scenes from apra.dev",
+        "Icon": "preferences-desktop-wallpaper",
+        "Id": "dev.apra.horizon",
+        "License": "MIT",
+        "Name": "Horizon",
+        "Version": "1.0",
+        "Website": "https://apra.dev"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
